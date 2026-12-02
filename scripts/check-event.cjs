@@ -8,9 +8,14 @@ try {
   assert(file && payment, 'Usage: node scripts/check-event.cjs events/<slug>.html <Square Payment Link>');
   assert(/^events\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(file), 'Use an events/<slug>.html path');
   const square = new URL(payment);
-  assert(square.protocol === 'https:' && square.hostname === 'square.link' &&
-    /^\/u\/[A-Za-z0-9]+$/.test(square.pathname) && !square.username && !square.password &&
-    !square.port && !square.search && !square.hash, 'Expected a direct https://square.link/u/... payment link');
+  const paymentLink = square.hostname === 'square.link' &&
+    /^\/u\/[A-Za-z0-9]+$/.test(square.pathname) && !square.search;
+  const classBooking = square.hostname === 'book.squareup.com' &&
+    /^\/classes\/[a-z0-9]+\/location\/[A-Z0-9]+\/classDetails\/clssch_[a-z0-9]+$/.test(square.pathname) &&
+    [...square.searchParams.keys()].length === 1 && /^\d+$/.test(square.searchParams.get('dateStart') || '');
+  assert(square.protocol === 'https:' && !square.username && !square.password &&
+    !square.port && !square.hash && (paymentLink || classBooking),
+    'Expected a direct Square payment link or dated Square class booking link');
   const root = path.resolve(__dirname, '..');
   const page = path.join(root, file);
   const html = fs.readFileSync(page, 'utf8');
