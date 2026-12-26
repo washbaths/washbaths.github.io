@@ -5,15 +5,15 @@ const SQUARE_CONFIG = {
 const OPTIONS_CONFIG = {
   single: {
     url: "https://square.link/u/GB39mKzF",
-    amount: 36,
+    amount: 38,
   },
   fivePass: {
     url: "https://square.link/u/khDO9CE5",
-    amount: 155,
+    amount: 165,
   },
   tenPass: {
     url: "https://square.link/u/oT3RqjIB",
-    amount: 290,
+    amount: 310,
   },
   fiftyDollar: {
     url: "https://square.link/u/fsfdmHkU",
